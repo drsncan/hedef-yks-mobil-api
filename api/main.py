@@ -1,15 +1,15 @@
 from fastapi import FastAPI
+from database.connection import engine, Base
+import models.user
+from routers import auth # Yeni yazdığımız auth modülünü ekledik
 
-app = FastAPI(
-    title="Hedef YKS API",
-    description="YKS Hazırlık Asistanı Mobil Uygulama Web API Servisi",
-    version="1.0.0"
-)
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Hedef YKS API")
+
+# Auth rotalarını (register/login) sisteme dahil et
+app.include_router(auth.router)
 
 @app.get("/")
 def root():
     return {"status": "ok", "message": "Hedef YKS API Calisiyor"}
-
-@app.get("/health")
-def health_check():
-    return {"service": "running", "database": "waiting_configuration"}
