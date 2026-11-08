@@ -5,7 +5,7 @@ from models.user import User
 from schemas.user import UserRegisterRequest, UserLoginRequest, TokenResponse, UserResponse
 from core.security import get_password_hash, verify_password, create_access_token
 from core.deps import get_current_user
-
+from fastapi.security import OAuth2PasswordRequestForm
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -29,10 +29,11 @@ def register(user_in: UserRegisterRequest, db: Session = Depends(get_db)):
     return new_user
 
 @router.post("/login", response_model=TokenResponse)
-def login(login_data: UserLoginRequest, db: Session = Depends(get_db)):
-    # Kullanıcıyı bul ve şifreyi doğrula
-    user = db.query(User).filter(User.email == login_data.email).first()
-    if not user or not verify_password(login_data.password, user.password_hash):
+def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    # Swagger form_data içinde email'i 'username' alanında gönderir
+    user = db.query(User).filter(User.email == form_data.username).first()
+
+    if not user or not verify_password(form_data.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Gecersiz e-posta veya sifre.")
 
     # Giriş başarılıysa JWT Token üret
