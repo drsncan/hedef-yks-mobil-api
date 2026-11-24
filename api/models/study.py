@@ -8,9 +8,9 @@ class Study(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    subject = Column(String(100), nullable=False) # Örn: Matematik, Fizik
-    duration_minutes = Column(Integer, nullable=False) # Örn: 45 (dakika)
+    subject = Column(String(100), nullable=False)
+    duration_minutes = Column(Integer, nullable=False)
+    question_count = Column(Integer, default=0, nullable=False) # YENİ EKLENDİ
     study_date = Column(DateTime, default=datetime.utcnow)
 
-    # Kullanıcı tablosu ile ilişki
     owner = relationship("User")

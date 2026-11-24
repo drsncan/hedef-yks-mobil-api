@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import 'student_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -32,11 +33,18 @@ class _LoginScreenState extends State<LoginScreen> {
         // Rol bazlı yönlendirme (Admin ve Öğrenci için farklı sayfalara)
         if (!mounted) return;
         if (role == 'admin') {
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AdminHomeScreen()));
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const AdminHomeScreen()),
+          );
         } else {
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const StudentHomeScreen()));
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const StudentDashboardScreen()),
+          );
         }
       } else {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Giriş başarısız. Bilgilerinizi kontrol edin.')),
         );
@@ -58,7 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'E-posta', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'E-posta',
+                  border: OutlineInputBorder(),
+                ),
                 validator: (value) {
                   if (value == null || value.isEmpty) return 'E-posta boş bırakılamaz';
                   if (!value.contains('@')) return 'Geçerli bir e-posta girin';
@@ -69,7 +80,10 @@ class _LoginScreenState extends State<LoginScreen> {
               TextFormField(
                 controller: _passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(labelText: 'Şifre', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Şifre',
+                  border: OutlineInputBorder(),
+                ),
                 validator: (value) {
                   if (value == null || value.isEmpty) return 'Şifre boş bırakılamaz';
                   if (value.length < 4) return 'Şifre en az 4 karakter olmalı';
@@ -91,19 +105,14 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// Yönlendirmeyi test etmek için geçici sayfalar (Daha sonra kendi dosyalarına ayıracağız)
+// Yönlendirmeyi test etmek için geçici Admin sayfası
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text('Admin Paneli')), body: const Center(child: Text('Hoşgeldin Admin')));
-  }
-}
-
-class StudentHomeScreen extends StatelessWidget {
-  const StudentHomeScreen({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text('Öğrenci Paneli')), body: const Center(child: Text('Hoşgeldin Öğrenci')));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Admin Paneli')),
+      body: const Center(child: Text('Hoşgeldin Admin')),
+    );
   }
 }
