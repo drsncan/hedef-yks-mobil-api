@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'student_dashboard_screen.dart';
 import 'pomodoro_screen.dart';
 import 'exams_screen.dart';
+import 'analytics_screen.dart';
 
 class StudentMainScreen extends StatefulWidget {
   const StudentMainScreen({super.key});
@@ -17,6 +18,7 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
     StudentDashboardScreen(),
     PomodoroScreen(),
     ExamsScreen(),
+    AnalyticsScreen(),
   ];
 
   @override
@@ -24,6 +26,7 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
     return Scaffold(
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         items: const [
@@ -38,6 +41,10 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.assignment),
             label: 'Denemeler',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart),
+            label: 'Grafikler',
           ),
         ],
       ),
