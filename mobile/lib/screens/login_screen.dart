@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'student_main_screen.dart';
+import 'admin_panel_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -10,15 +11,21 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _formKey = GlobalKey<FormState>(); // Form validasyonu için anahtar
+  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final AuthService _authService = AuthService();
 
   bool _isLoading = false;
 
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   void _login() async {
-    // Form kurallarını (validasyon) kontrol et
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
 
@@ -27,15 +34,14 @@ class _LoginScreenState extends State<LoginScreen> {
         _passwordController.text.trim(),
       );
 
+      if (!mounted) return;
       setState(() => _isLoading = false);
 
       if (role != null) {
-        // Rol bazlı yönlendirme (Admin ve Öğrenci için farklı sayfalara)
-        if (!mounted) return;
-        if (role == 'admin') {
+        if (role.toLowerCase() == 'admin') {
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (_) => const AdminHomeScreen()),
+            MaterialPageRoute(builder: (_) => const AdminPanelScreen()),
           );
         } else {
           Navigator.pushReplacement(
@@ -44,7 +50,6 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       } else {
-        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Giriş başarısız. Bilgilerinizi kontrol edin.')),
         );
@@ -101,18 +106,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-// Yönlendirmeyi test etmek için geçici Admin sayfası
-class AdminHomeScreen extends StatelessWidget {
-  const AdminHomeScreen({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Admin Paneli')),
-      body: const Center(child: Text('Hoşgeldin Admin')),
     );
   }
 }

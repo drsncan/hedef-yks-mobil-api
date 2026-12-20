@@ -3,6 +3,7 @@ import 'student_dashboard_screen.dart';
 import 'pomodoro_screen.dart';
 import 'exams_screen.dart';
 import 'analytics_screen.dart';
+import 'mistakes_screen.dart';
 
 class StudentMainScreen extends StatefulWidget {
   const StudentMainScreen({super.key});
@@ -19,6 +20,7 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
     PomodoroScreen(),
     ExamsScreen(),
     AnalyticsScreen(),
+    MistakesScreen(),
   ];
 
   @override
@@ -27,12 +29,14 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
+        selectedFontSize: 12,
+        unselectedFontSize: 11,
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.dashboard),
-            label: 'Dashboard',
+            label: 'Ana Sayfa',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.timer),
@@ -45,6 +49,10 @@ class _StudentMainScreenState extends State<StudentMainScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.bar_chart),
             label: 'Grafikler',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.auto_stories),
+            label: 'Kara Kutu',
           ),
         ],
       ),
