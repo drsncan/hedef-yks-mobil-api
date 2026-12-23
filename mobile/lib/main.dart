@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'core/app_theme.dart';
 import 'screens/login_screen.dart';
 import 'services/notification_service.dart';
 
@@ -15,7 +16,8 @@ class HedefYksApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Hedef YKS',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
       home: const LoginScreen(),
     );
   }
